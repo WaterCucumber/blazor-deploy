@@ -1,0 +1,41 @@
+[
+  {
+    "name": "Snake Game",
+    "shortDescription": "An old game that made by myself.",
+    "gameFile": "Snake.rar",
+    "preview": "SnakeScreenshot1.png",
+    "screenshots": [
+      "SnakeScreenshot1.png",
+      "SnakeScreenshot1.png",
+      "SnakeScreenshot1.png",
+      "SnakeScreenshot1.png"
+    ]
+  },
+  {
+    "name": "Pong Game",
+    "shortDescription": "An old game that made by myself.",
+    "preview": "",
+    "gameFile": "Pong.rar",
+    "screenshots": [
+      "IMG_6820.JPG",
+      "IMG_6822.JPG",
+      "IMG_6823.JPG",
+      "IMG_6842.JPG"
+    ]
+  },
+  {
+    "name": "Minesweeper Game",
+    "shortDescription": "An old game that made by myself.",
+    "preview": "",
+    "gameFile": "Minesweeper.rar",
+    "screenshotsFolder": "КОТ"
+  },
+  {
+    "name": "Flappy Bird Game",
+    "shortDescription": "An old game that made by myself.",
+    "preview": "",
+    "gameFile": "Flappy Bird.rar",
+    "screenshots": [
+    ]
+  }
+]
