@@ -1,0 +1,48 @@
+﻿@page "/"
+@using Shared.Models
+@using Shared.Util
+@inject HttpClient Http
+
+<PageTitle>Home Page</PageTitle>
+
+<head>
+    <link rel="stylesheet" href="@Assets["css/images.css"]" />
+</head>
+
+<div class="text-center">
+    <h1 class="display-4">Welcome to website!</h1>
+    <h2>First look at games collection: </h2>
+</div>
+
+@if (isLoading)
+{
+    <h3><em>Loading...</em></h3>
+}
+else
+{
+    @foreach (GameModel game in Games)
+    {
+        <a href="/GamePresent/@game.Name">
+            <p><h3>@game.Name</h3></p>
+        </a>
+
+        <p>@game.ShortDescription</p>
+        <a href="/GamePresent/@game.Name">
+            <img class="preview" src="/data/gamepresent/screenshots/@game.Preview" />
+        </a>
+    }
+}
+
+
+
+@code
+{
+    private bool isLoading = true;
+    private List<GameModel> Games = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        Games = await GameData.GetData(Http);
+        isLoading = false;
+    }
+}

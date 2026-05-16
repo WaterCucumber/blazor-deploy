@@ -1,0 +1,102 @@
+﻿@page "/GamePresent/{GameName}"
+@using Shared.Models
+@inject HttpClient Http
+@inject NavigationManager NavManager
+
+<PageTitle>Game Present</PageTitle>
+
+<head>
+    <link rel="stylesheet" href="@Assets["css/game-present.css"]" />
+</head>
+
+@if (isLoading)
+{
+    <div class="text-center">
+        <h1 class="display-4">Loading</h1>
+    </div>
+    return;
+}
+
+<div class="d-flex">
+    <div class="justify-content-start">
+        <!-- Gallery -->
+        <div class="steam-gallery-container">
+            <div class="main-image-container">
+                <img src="/data/gamepresent/screenshots/@activeImgSrc" alt="Main View" class="main-image" />
+            </div>
+
+            <!-- Thumbnails -->
+            <div class="thumbnail-bar">
+                @foreach (var img in Game.Screenshots)
+                {
+                    <div class="thumbnail-item @(img == activeImgSrc ? "active" : "")"
+                            @onclick="() => SetActiveImage(img)">
+                        <img src="/data/gamepresent/screenshots/@img" alt="Thumbnail" />
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="flex-grow-1 center">
+        <!-- Game Description -->
+        <div>
+            <h2 class="p-2">@Game.Name</h2>
+            <p>@Game.ShortDescription</p>
+        </div>
+        <p><a href="/" class="btn btn-primary">Download Game</a></p>
+    </div>
+</div>
+
+<p>
+    <a href="/" class="btn btn-primary">Back</a>
+</p>
+
+@code {
+    [Parameter]
+    public string? GameName { get; set; }
+
+    public required GameModel Game { get; set; }
+    private string activeImgSrc = "";
+    private bool isLoading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (string.IsNullOrEmpty(GameName))
+        {
+            NavManager.NavigateTo("/");
+            return;
+        }
+
+        try
+        {
+            var response = await Shared.Util.GameData.GetModelByName(Http, GameName);
+
+            if (response == null)
+            {
+                NavManager.NavigateTo("/");
+                return;
+            }
+            else
+            { 
+                Game = response;
+                SetActiveImage(Game.Screenshots.FirstOrDefault(""));
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error fetching game data: {ex.Message}");
+            NavManager.NavigateTo("/error");
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private void SetActiveImage(string imageUrl)
+    {
+        Console.WriteLine($"Change image to {imageUrl}");
+        activeImgSrc = imageUrl;
+        StateHasChanged();
+    }
+}

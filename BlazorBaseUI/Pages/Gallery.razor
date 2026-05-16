@@ -1,0 +1,60 @@
+﻿@page "/test/gallery"
+@using Shared.Util;
+
+<PageTitle>Gallery Test Page</PageTitle>
+
+<head>
+    <link rel="stylesheet" href="@Assets["css/gallery-test.css"]" />
+    <style>
+        .container, .container-fluid {
+            background-color: aqua;
+            border: 1px darkblue dashed;
+        }
+
+        .row {
+            background-color: springgreen;
+            border: 1px green dashed;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        
+    </header>
+    <main>
+        <div class="images-gallery-container">
+            <div class="main-image-container">
+                <img src="@Paths.Screenshots/@CurrentImage" alt="cat image" />
+            </div>
+
+            <div class="thumbnails-container">
+                @foreach (string img in AllImages)
+                {
+                    <div class="thumbnail-item">
+                        <img src="@Paths.Screenshots/@img" alt="cat image" />
+                    </div>
+                }
+            </div>
+        </div>
+        <Carousel Autoplay="CarouselAutoPlay.StartOnPageLoad" ShowIndicators="true">
+            <CarouselItem Active="true">
+                <Image Src=@($"{Paths.Screenshots}/IMG_6820.JPG") />
+            </CarouselItem>
+            <CarouselItem>
+                <Image Src=@($"{Paths.Screenshots}/IMG_6822.JPG") />
+            </CarouselItem>
+            <CarouselItem>
+                <Image Src=@($"{Paths.Screenshots}/IMG_6842.JPG") />
+            </CarouselItem>
+        </Carousel>
+        
+    </main>
+</body>
+    
+
+
+@code {
+    private string CurrentImage { get; set; } = "DesktopScreenshot.png";
+    private string[] AllImages { get; set; } = ["cats/IMG_20250630_231056.JPG", 
+            "cats/IMG_20250630_231113.JPG", "cats/IMG_20251006_153212.JPG"];
+}

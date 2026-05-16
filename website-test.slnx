@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="BlazorBaseUI/BlazorBaseUI.csproj" Id="d40ee1ea-8068-4e64-ab32-2d881c67c873" />
   <Project Path="BlazorUI/BlazorUI.Client/BlazorUI.Client.csproj" Id="0c3896a4-aa11-4caa-9299-07aef8c30f92" />
   <Project Path="BlazorUI/BlazorUI/BlazorUI.csproj" Id="8780bb0e-7945-4dea-9ff4-92e6a8a4a87d" />
   <Project Path="Shared/Shared.csproj" Id="b757aee3-77eb-4bfa-a8b6-f216cbf2333e" />
