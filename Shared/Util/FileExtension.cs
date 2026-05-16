@@ -1,4 +1,4 @@
-﻿namespace BlazorUI.Util
+﻿namespace Shared.Util
 {
     public static class FileExtension
     {

@@ -1,5 +1,6 @@
 using BlazorUI.Client.Pages;
 using BlazorUI.Components;
+using Shared.Util;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -7,6 +8,11 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents()
     .AddInteractiveWebAssemblyComponents();
+
+builder.Services.AddScoped(sp => new HttpClient
+{
+    BaseAddress = new Uri("https://localhost:7206")
+});
 
 var app = builder.Build();
 
@@ -31,5 +37,6 @@ app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode()
     .AddInteractiveWebAssemblyRenderMode()
     .AddAdditionalAssemblies(typeof(BlazorUI.Client._Imports).Assembly);
+
 
 app.Run();

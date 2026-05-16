@@ -1,9 +1,13 @@
 ﻿@page "/"
-@using BlazorUI.Models
-@using BlazorUI.Util
+@using Shared.Models
+@using Shared.Util
 @inject IWebHostEnvironment Environment
 
 <PageTitle>Home Page</PageTitle>
+
+<head>
+    <link rel="stylesheet" href="@Assets["css/images.css"]" />
+</head>
 
 <div class="text-center">
     <h1 class="display-4">Welcome to website!</h1>
@@ -17,7 +21,9 @@
     </a>
 
     <p>@game.ShortDescription</p>
-    <img src="/data/gamepresent/screenshots/@game.Preview" />
+    <a href="/GamePresent/@game.Name">
+        <img class="preview" src="/data/gamepresent/screenshots/@game.Preview" />
+    </a>
 }
 
 
