@@ -1,0 +1,40 @@
+﻿.full-screen-block {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 5;
+}
+
+    .full-screen-block img {
+        max-height: 90%;
+        max-width: 90%;
+        object-fit: contain;
+    }
+
+
+.preview {
+    opacity: 0.8;
+    transition: all 0.2s;
+    display: inline;
+    justify-items: self-start;
+    align-items: center;
+}
+
+    .preview img {
+        max-height: 400px;
+        min-height: 300px;
+        object-fit: contain;
+        width: auto;
+        padding: 15px;
+        transition: all 0.2s;
+    }
+
+    .preview:hover {
+        opacity: 1.0;
+    }
+
+    .preview img:hover {
+        transform: scale(1.05);
+    }

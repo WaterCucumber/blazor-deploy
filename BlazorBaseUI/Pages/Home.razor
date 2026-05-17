@@ -27,9 +27,16 @@ else
         </a>
 
         <p>@game.ShortDescription</p>
-        <a href="/GamePresent/@game.Name">
-            <img class="preview" src="/data/gamepresent/screenshots/@game.Preview" />
-        </a>
+        <div class="d-flex">
+            @foreach (string imgUrl in game.Previews)
+            {
+                <a href="/GamePresent/@game.Name">
+                    <div class="preview">
+                        <img src="@Paths.Screenshots/@imgUrl" alt="game preview" />
+                    </div>
+                </a>
+            }
+        </div>
     }
 }
 

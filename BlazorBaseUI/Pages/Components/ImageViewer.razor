@@ -1,0 +1,39 @@
+﻿@using Shared.Util
+
+<div class="full-screen-block bg-dimmer" @onclick="Close">
+    
+    <div class="side-container center-container">
+        <button class="left-item gallery-nav-button" @onclick:stopPropagation @onclick="Previous">
+            <i class="fa-solid fa-angle-left fa-xl" style="color: rgb(255, 255, 255);"></i>
+        </button>
+        <div class="side-container center-container">
+            <img @onclick:stopPropagation src="@Paths.Screenshots/@CurrentImageUrl" alt="fullscreen image" />
+        </div>
+        <button class="right-item gallery-nav-button" @onclick:stopPropagation @onclick="Next">
+            <i class="fa-solid fa-angle-right fa-xl" style="color: rgb(255, 255, 255);"></i>
+        </button>
+    </div>
+</div>
+
+@code
+{
+    [Parameter] public required string CurrentImageUrl { get; set; }
+    [Parameter] public required string[] AllImages { get; set; }
+
+    [Parameter] public EventCallback OnClose { get; set; }
+
+    private void Next()
+    {
+        CurrentImageUrl = AllImages[(AllImages.IndexOf(CurrentImageUrl) + 1) % AllImages.Length];
+    }
+
+    private void Previous()
+    {
+        CurrentImageUrl = AllImages[(AllImages.IndexOf(CurrentImageUrl) - 1 + AllImages.Length) % AllImages.Length];
+    }
+
+    private async Task Close()
+    {
+        await OnClose.InvokeAsync();
+    }
+}

@@ -1,5 +1,8 @@
 ﻿@page "/GamePresent/{GameName}"
+@using BlazorBaseUI.Pages.Components
 @using Shared.Models
+@using Shared.Util
+@inject IJSRuntime JS
 @inject HttpClient Http
 @inject NavigationManager NavManager
 
@@ -7,43 +10,94 @@
 
 <head>
     <link rel="stylesheet" href="@Assets["css/game-present.css"]" />
+    <link rel="stylesheet" href="@Assets["css/images.css"]" />
 </head>
 
-@if (isLoading)
+@if (zoomImage)
 {
-    <div class="text-center">
-        <h1 class="display-4">Loading</h1>
+    <div @onclick:stopPropagation>
+        <ImageViewer CurrentImageUrl="@ActiveImgSrc"
+                        AllImages="@Game.GetImgs()"
+                        OnClose="ZoomImage"> 
+        </ImageViewer>
     </div>
-    return;
 }
 
-<div class="d-flex">
-    <div class="justify-content-start">
-        <!-- Gallery -->
-        <div class="steam-gallery-container">
-            <div class="main-image-container">
-                <img src="/data/gamepresent/screenshots/@activeImgSrc" alt="Main View" class="main-image" />
-            </div>
+<div class="row row-cols-1 row-cols-md-2">
+    <div class="col col-lg-4">
+        <div class="images-gallery-container">
+            @if (isLoading)
+            {
+                <div class="main-image-container">
+                    <div class="placeholder-rect text-center align-content-center"><h1><em>Loading...</em></h1></div>
+                </div>
 
-            <!-- Thumbnails -->
-            <div class="thumbnail-bar">
-                @foreach (var img in Game.Screenshots)
-                {
-                    <div class="thumbnail-item @(img == activeImgSrc ? "active" : "")"
-                            @onclick="() => SetActiveImage(img)">
-                        <img src="/data/gamepresent/screenshots/@img" alt="Thumbnail" />
+                <div class="thumbnails-container">
+                    @for (int i = 0; i < 5; i++)
+                    {
+                        <div class="thumbnail-item-disabled bg-dimmer @(i == 2 ? "active": "")">
+                            <div class="placeholder-rect" />
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="main-image-container side-container center-container">
+                    <button class="left-item bg-transparent border-0 text-center" @onclick:stopPropagation @onclick="Previous">
+                        <i class="fa-solid fa-angle-left fa-lg" style="color: rgb(255, 255, 255);"></i>
+                    </button>
+                    <div class="side-container center-container">
+                        <img src="@Paths.Screenshots/@ActiveImgSrc" alt="cat image" @onclick="ZoomImage" />
                     </div>
-                }
-            </div>
+                    <button class="right-item bg-transparent border-0 text-center" @onclick:stopPropagation @onclick="Next">
+                        <i class="fa-solid fa-angle-right fa-lg" style="color: rgb(255, 255, 255);"></i>
+                    </button>
+                </div>
+                
+
+                <div class="thumbnails-container">
+                    @foreach (string img in Game.GetImgs())
+                    {
+                        <div class="thumbnail-item @(img == ActiveImgSrc ? "active" : "")"
+                                @onclick="() => SetActiveImage(img)">
+                            <img src="@Paths.Screenshots/@img" alt="cat image" />
+                        </div>
+                    }
+                </div>
+            }
+                
         </div>
     </div>
-    <div class="flex-grow-1 center">
-        <!-- Game Description -->
-        <div>
-            <h2 class="p-2">@Game.Name</h2>
-            <p>@Game.ShortDescription</p>
-        </div>
-        <p><a href="/" class="btn btn-primary">Download Game</a></p>
+    <div class="col col-lg-8 justify-content-center">
+        @if (isLoading)
+        {
+            <div>
+                <PlaceholderContainer Animation="PlaceholderAnimation.Wave">
+                    <Placeholder Style="width: 100%; height: 48px;" Size="PlaceholderSize.Large" />
+
+                    <Placeholder Style="width: 25%;" />
+                    @for (int i = 0; i < 2; i++)
+                    {
+                        <Placeholder Style="width: 10%;" />
+                        <Placeholder Style="width: 22.5%;" />
+                        <Placeholder Style="width: 65%;" />
+                    }
+
+                </PlaceholderContainer>
+            </div>
+            <p class="mt-3"><button class="btn btn-primary" disabled style="width: 120px; height: 38px;"></button></p>
+        }
+        else
+        {
+            <div>
+                <h2 class="p-2">@Game.Name</h2>
+                <p>@Game.ShortDescription</p>
+            </div>
+            
+            <p><a href="@Paths.GameRars/@Game.GameFile" class="btn btn-primary">Download Game</a></p>
+        }
+            
     </div>
 </div>
 
@@ -56,8 +110,9 @@
     public string? GameName { get; set; }
 
     public required GameModel Game { get; set; }
-    private string activeImgSrc = "";
+    private string ActiveImgSrc { get; set; } = "";
     private bool isLoading = true;
+    private bool zoomImage = false;
 
     protected override async Task OnInitializedAsync()
     {
@@ -69,6 +124,7 @@
 
         try
         {
+            await Task.Delay(3000);
             var response = await Shared.Util.GameData.GetModelByName(Http, GameName);
 
             if (response == null)
@@ -79,7 +135,7 @@
             else
             { 
                 Game = response;
-                SetActiveImage(Game.Screenshots.FirstOrDefault(""));
+                SetActiveImage(Game.GetImgs().FirstOrDefault(""));
             }
         }
         catch (Exception ex)
@@ -95,8 +151,23 @@
 
     private void SetActiveImage(string imageUrl)
     {
-        Console.WriteLine($"Change image to {imageUrl}");
-        activeImgSrc = imageUrl;
-        StateHasChanged();
+        ActiveImgSrc = imageUrl;
+    }
+
+    private void Next()
+    {
+        string[] imgs = Game.GetImgs();
+        ActiveImgSrc = imgs[(imgs.IndexOf(ActiveImgSrc) + 1) % imgs.Length];
+    }
+
+    private void Previous()
+    {
+        string[] imgs = Game.GetImgs();
+        ActiveImgSrc = imgs[(imgs.IndexOf(ActiveImgSrc) + imgs.Length - 1) % imgs.Length];
+    }
+
+    private void ZoomImage()
+    {
+        zoomImage = !zoomImage;
     }
 }

@@ -53,16 +53,16 @@ static bool AddPaths(ref RunModel run)
 
 static string GenerateJson(ref RunModel run, int count)
 {
-    string result = "\"screenshots\": [\n";
+    string result = "\"data\": [\n";
     Random rnd = new();
     string[] dir = Directory.GetFiles(run.ImagesPath);
     var imgs = dir.Where(FileExtension.IsImage);
-    var resultImgs = imgs.Shuffle().Take(count);
+    var resultImgs = imgs.Shuffle().Take(count < 0 ? imgs.Count() : count);
 
     foreach (var img in resultImgs)
     {
         result += "\t\"";
-        result += Path.GetRelativePath(run.RelativePath, img);
+        result += Path.GetRelativePath(run.RelativePath, img).Replace("\\", "\\\\");
         result += "\",\n";
     }
 
@@ -82,7 +82,6 @@ static bool ProcessAllChecks(ref RunModel run, out int count)
     Console.WriteLine("\nWrite images count: ");
     string countStr = Console.ReadLine() ?? "";
     if (int.TryParse(countStr, out count) == false) return false;
-
     return true;
 }
 static bool CheckPath(out string path)
