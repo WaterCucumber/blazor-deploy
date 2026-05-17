@@ -41,7 +41,6 @@ else
     protected override async Task OnInitializedAsync()
     {
         var files = await Http.GetFromJsonAsync<List<string>>(Http.BaseAddress + Paths.GamePresent + "/cats-photos.json") ?? [];
-        await Task.Delay(500);
         images = files.Where(FileExtension.IsImage).ToList();
         isLoading = false;
     }

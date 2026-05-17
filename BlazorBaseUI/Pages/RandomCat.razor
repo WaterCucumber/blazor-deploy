@@ -1,0 +1,70 @@
+﻿@page "/randomcat"
+@using Shared.Util
+@inject HttpClient Http;
+
+<PageTitle>All images</PageTitle>
+
+<head>
+    <link rel="stylesheet" href="@Assets["css/images.css"]" />
+    <link rel="stylesheet" href="@Assets["css/game-present.css"]" />
+</head>
+
+<div class="centered filler">
+    <h3>Your cat is</h3>
+    @if (noMoreCats)
+    {
+        <p><em>You have already seen all cats! (@imgsSet.Count/@imgsSet.Count)</em></p>
+    }
+
+    @if (isLoading)
+    {
+        <div class="placeholder-rect-big col"></div>
+    }
+    else
+    {
+        <div class="row row-cols-1">
+            <a target="_blank" class="col preview" href="@($"{Http.BaseAddress}{Paths.Screenshots}/{catUrl}")">
+                <img src="@($"{Http.BaseAddress}{Paths.Screenshots}/{catUrl}")" alt="cat photo" />
+            </a>
+            <button @onclick="GenerateCat" class="col btn btn-primary">Again!</button>
+        </div>
+        
+    }
+</div>
+
+
+@code {
+    private bool noMoreCats = false;
+    private bool isLoading = true;
+    private string catUrl = string.Empty;
+    private List<string> imgs = [];
+    private List<string> imgsSet = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        var files = await Http.GetFromJsonAsync<List<string>>(Http.BaseAddress + Paths.GamePresent + "/cats-photos.json") ?? [];
+        imgsSet = files.Where(FileExtension.IsImage).ToList();
+        ResetImgs();
+        GenerateCat();
+        isLoading = false;
+    }
+
+    private void ResetImgs()
+    {
+        imgs = new(imgsSet);
+        imgs.Shuffle();
+    }
+
+    private void GenerateCat()
+    {
+        if(imgs.Count == 0)
+        {
+            noMoreCats = true;
+            ResetImgs();
+        }
+
+        var item = imgs.FirstOrDefault("");
+        imgs.Remove(item);
+        catUrl = item;
+    }
+}

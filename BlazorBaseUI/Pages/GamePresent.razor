@@ -124,7 +124,6 @@
 
         try
         {
-            await Task.Delay(3000);
             var response = await Shared.Util.GameData.GetModelByName(Http, GameName);
 
             if (response == null)

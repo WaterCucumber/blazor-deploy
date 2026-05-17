@@ -40,8 +40,6 @@ else
     }
 }
 
-
-
 @code
 {
     private bool isLoading = true;
@@ -49,7 +47,6 @@ else
 
     protected override async Task OnInitializedAsync()
     {
-        Console.WriteLine($"{Http.BaseAddress}{Paths.Screenshots}/smt");
         Games = await GameData.GetData(Http);
         isLoading = false;
     }
