@@ -1,5 +1,4 @@
-﻿using Microsoft.Extensions.Hosting;
-using Shared.Models;
+﻿using Shared.Models;
 using System.Net.Http.Json;
 using System.Text.Json;
 
@@ -18,7 +17,7 @@ namespace Shared.Util
         {
             if (useCache && CachedData != null) return CachedData;
 
-            var data = await http.GetFromJsonAsync<List<GameModel>>(Paths.GameDataJson);
+            var data = await http.GetFromJsonAsync<List<GameModel>>(http.BaseAddress + Paths.GameDataJson);
             CachedData = data ?? [];
 
             return CachedData;

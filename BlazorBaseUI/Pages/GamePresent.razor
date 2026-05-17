@@ -48,7 +48,7 @@
                         <i class="fa-solid fa-angle-left fa-lg" style="color: rgb(255, 255, 255);"></i>
                     </button>
                     <div class="side-container center-container">
-                        <img src="@Paths.Screenshots/@ActiveImgSrc" alt="cat image" @onclick="ZoomImage" />
+                        <img src="@($"{Http.BaseAddress}{Paths.Screenshots}/{ActiveImgSrc}")" alt="cat image" @onclick="ZoomImage" />
                     </div>
                     <button class="right-item bg-transparent border-0 text-center" @onclick:stopPropagation @onclick="Next">
                         <i class="fa-solid fa-angle-right fa-lg" style="color: rgb(255, 255, 255);"></i>
@@ -61,7 +61,7 @@
                     {
                         <div class="thumbnail-item @(img == ActiveImgSrc ? "active" : "")"
                                 @onclick="() => SetActiveImage(img)">
-                            <img src="@Paths.Screenshots/@img" alt="cat image" />
+                            <img src="@($"{Http.BaseAddress}{Paths.Screenshots}/{img}")" alt="cat image" />
                         </div>
                     }
                 </div>
@@ -95,7 +95,7 @@
                 <p>@Game.ShortDescription</p>
             </div>
             
-            <p><a href="@Paths.GameRars/@Game.GameFile" class="btn btn-primary">Download Game</a></p>
+            <p><a href="@($"{Http.BaseAddress}{Paths.GameRars}/{Game.GameFile}")" class="btn btn-primary">Download Game</a></p>
         }
             
     </div>
@@ -118,7 +118,7 @@
     {
         if (string.IsNullOrEmpty(GameName))
         {
-            NavManager.NavigateTo("/");
+            NavManager.NavigateTo($"/");
             return;
         }
 
@@ -129,7 +129,7 @@
 
             if (response == null)
             {
-                NavManager.NavigateTo("/");
+                NavManager.NavigateTo($"/");
                 return;
             }
             else
@@ -141,7 +141,7 @@
         catch (Exception ex)
         {
             Console.WriteLine($"Error fetching game data: {ex.Message}");
-            NavManager.NavigateTo("/error");
+            NavManager.NavigateTo($"/error");
         }
         finally
         {

@@ -27,8 +27,8 @@ else
     <div class="row center-container">
         @foreach (string url in images)
         {
-            <a target="_blank" class="col preview" href="@Paths.Screenshots/@url">
-                <img src="@Paths.Screenshots/@url" alt="cat photo" />
+            <a target="_blank" class="col preview" href="@($"{Http.BaseAddress}{Paths.Screenshots}/{url}")">
+                <img src="@($"{Http.BaseAddress}{Paths.Screenshots}/{url}")" alt="cat photo" />
             </a>
         }
     </div>
@@ -40,15 +40,9 @@ else
 
     protected override async Task OnInitializedAsync()
     {
-        var files = await Http.GetFromJsonAsync<List<string>>(Paths.GamePresent + "/cats-photos.json") ?? [];
+        var files = await Http.GetFromJsonAsync<List<string>>(Http.BaseAddress + Paths.GamePresent + "/cats-photos.json") ?? [];
         await Task.Delay(500);
         images = files.Where(FileExtension.IsImage).ToList();
         isLoading = false;
-    }
-
-    private int GetRnd()
-    {
-        var rnd = new Random();
-        return rnd.Next(500, 1200);
     }
 }

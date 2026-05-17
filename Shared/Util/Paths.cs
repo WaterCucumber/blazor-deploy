@@ -11,7 +11,7 @@
             public static readonly string Cats = Path.Combine(Screenshots, "cats");
         }
         
-        public const string Data = "/data";
+        public const string Data = "data";
 
         public const string Icons = Data + "/icons";
         public const string GamePresent = Data + "/gamepresent";
