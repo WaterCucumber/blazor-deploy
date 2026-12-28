@@ -62,8 +62,8 @@
             noMoreCats = true;
             ResetImgs();
         }
-
-        var item = imgs.FirstOrDefault("");
+        int idx = Random.Shared.Next(imgs.Count);
+        var item = imgs[idx];
         imgs.Remove(item);
         catUrl = item;
     }
